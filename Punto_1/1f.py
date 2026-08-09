@@ -1,0 +1,36 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x, y):
+    return x - y
+
+x = np.linspace(-5, 5, 20)
+y = np.linspace(-5, 5, 20)
+X, Y = np.meshgrid(x, y)
+
+U = np.ones_like(X)
+V = f(X, Y)
+N = np.sqrt(U**2 + V**2)
+U, V = U/N, V/N
+
+plt.figure(figsize=(10, 6))
+plt.quiver(X, Y, U, V)
+
+xx = np.linspace(-5, 5, 500)
+
+for C in np.arange(-4, 5, 1):
+    yy = xx - 1 + C*np.exp(-xx)
+    plt.plot(xx, yy)
+
+yy = xx - 1 + np.exp(1 - xx)
+plt.plot(xx, yy, linewidth=3, label="Solución particular")
+plt.scatter(1, 1, s=60)
+
+plt.xlim(-5, 5)
+plt.ylim(-5, 5)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("1f")
+plt.grid()
+plt.legend()
+plt.show()
